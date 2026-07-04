@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Редакция — мини-блог новостей</title>
+<meta name="description" content="Лента новостей и статей: публикуйте материалы, комментируйте, отслеживайте просмотры и реакции." />
+<link rel="stylesheet" href="static/css/styles.css" />
+</head>
+<body>
+
+<script>window.API_BASE_URL = 'http://127.0.0.1:8000';</script>
+
+<header class="masthead">
+  <div class="masthead-row">
+    <div class="brand">
+      <span class="brand-mark">desk<em>line</em></span>
+      <span class="brand-meta">редакционная лента</span>
+    </div>
+    <nav class="masthead-nav">
+      <div id="guestActions" style="display:flex; gap:10px;">
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <button class="btn btn-primary" id="registerBtn">Регистрация</button>
+      </div>
+      <div id="userChip" class="user-chip" style="display:none;">
+        <span class="user-id-label" style="font-family: var(--font-mono); font-size:12px; color: var(--ink-soft);"></span>
+        <span class="role-tag">автор</span>
+        <button class="btn-icon btn-sm" id="logoutBtn" title="Выйти" aria-label="Выйти">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-admin" id="adminPanelBtn" style="display:none;" title="Управление пользователями">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 100 8 4 4 0 000-8zM4 21v-1a6 6 0 016-6h0M16.5 13.5l1.5 1.5 3-3"/></svg>
+        Админ-панель
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  
+  <div id="feedView" class="desk">
+    <section class="feed-area">
+      <div class="feed-head">
+        <h1>Лента редакции</h1>
+        <span class="feed-count" id="feedCount">—</span>
+      </div>
+      <div id="feed" class="feed"></div>
+
+      <div class="pagination" id="pagination" style="display:none;">
+        <button class="btn btn-ghost btn-sm" id="prevPage">← Назад</button>
+        <span class="pagination-info" id="pageInfo"></span>
+        <button class="btn btn-ghost btn-sm" id="nextPage">Вперёд →</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-title">Публикация</div>
+        <div class="compose-prompt">
+          <p>Есть, чем поделиться с читателями редакции?</p>
+          <button class="btn btn-primary" id="newArticleBtnSidebar" style="width:100%;">+ Новая статья</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Поиск и фильтры</div>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Поиск по заголовку и тексту…" />
+        </div>
+        <div class="chip-list" id="categoryChips"></div>
+      </div>
+    </aside>
+  </div>
+
+  
+  <div id="view" style="display:none;"></div>
+
+</main>
+
+<footer class="site-footer">
+  <span>deskline · мини-блог на FastAPI</span>
+  <span id="newArticleBtnFooterHint">desk/json · ленты, комментарии, роли user / moderator</span>
+</footer>
+
+<button id="newArticleBtn" style="display:none;"></button>
+
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="static/js/utils.js"></script>
+<script src="static/js/modal.js"></script>
+<script src="static/js/api.js"></script>
+<script src="static/js/admin-api.js"></script>
+<script src="static/js/auth-ui.js"></script>
+<script src="static/js/admin-ui.js"></script>
+<script src="static/js/feed.js"></script>
+<script src="static/js/article-detail.js"></script>
+<script src="static/js/app.js"></script>
+</body>
+</html>

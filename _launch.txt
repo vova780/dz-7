@@ -1,0 +1,13 @@
+cd C:\Users\vova\Desktop\news\news_api
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+
+
+
+
+python inspect_db.py
+	|
+	|
+      (.db)
